@@ -38,33 +38,44 @@ const Hero = () => {
         </div>
 
         <div className="flex justify-center space-x-6 mb-20 animate-slide-up">
-          <AnimatedButton asChild size="icon">
-            <a href={personalInfo.socialLinks.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-              <Github size={20} />
-            </a>
-          </AnimatedButton>
-          <AnimatedButton asChild size="icon">
-            <a href={personalInfo.socialLinks.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-              <Linkedin size={20} />
-            </a>
-          </AnimatedButton>
-          <AnimatedButton asChild size="icon">
+          <a
+            href={personalInfo.socialLinks.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-muted-foreground hover:text-portfolio-blue transition-colors"
+            aria-label="GitHub"
+          >
+            <Github size={24} />
+          </a>
+          <a
+            href={personalInfo.socialLinks.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-muted-foreground hover:text-portfolio-blue transition-colors"
+            aria-label="LinkedIn"
+          >
+            <Linkedin size={24} />
+          </a>
+          <div>
             <a
               href={personalInfo.socialLinks.instagram}
               target="_blank"
               rel="noopener noreferrer"
+              className="text-muted-foreground hover:text-portfolio-blue transition-colors"
               aria-label="Instagram"
             >
-              <Instagram size={20} />
+              <Instagram size={24} />
             </a>
-          </AnimatedButton>
+          </div>
         </div>
         <div className="animate-bounce">
-          <AnimatedButton asChild size="icon">
-            <a href="#about" aria-label="Scroll down">
-              <ArrowDown size={20} />
-            </a>
-          </AnimatedButton>
+          <a
+            href="#about"
+            className="inline-block text-portfolio-blue"
+            aria-label="Scroll down"
+          >
+            <ArrowDown size={24} />
+          </a>
         </div>
       </div>
     </section>
