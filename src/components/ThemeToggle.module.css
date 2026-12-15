@@ -1,0 +1,170 @@
+/*
+ * From Uiverse.io by Galahhad - https://uiverse.io/Galahhad/strong-squid-82
+ * MIT License, Copyright (c) https://youtu.be/S6T6hrc8cQo, Galahhad (Galahad)
+ */
+.switch {
+  --sky-height: 2.5em;
+  --circle-diameter: 3.375em;
+  --circle-offset: calc((var(--sky-height) - var(--circle-diameter)) / 2);
+  --transition: .5s cubic-bezier(0, -0.02, 0.4, 1.25);
+  --cloud: #f3fdff;
+  --back-cloud: #aacadf;
+  display: block;
+  position: relative;
+  font-size: 10px;
+}
+
+.sky {
+  display: block;
+  position: relative;
+  width: 5.625em;
+  height: var(--sky-height);
+  border-radius: 6.25em;
+  overflow: hidden;
+  cursor: pointer;
+  background-color: #3d7eae;
+  box-shadow: 0 -0.062em 0.062em rgb(0 0 0 / 25%), 0 0.062em 0.125em rgb(255 255 255 / 94%);
+}
+
+.sky::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0.05em 0.187em rgb(0 0 0 / 25%), inset 0 0.05em 0.187em rgb(0 0 0 / 25%);
+}
+
+.switch input:focus-visible + .sky {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 3px;
+}
+
+/* Keep the switch animated while next-themes suppresses page-wide transitions. */
+.sky, .sun, .moon, .clouds, .stars {
+  transition: var(--transition) !important;
+}
+
+.circle {
+  position: absolute;
+  display: flex;
+  top: var(--circle-offset);
+  left: var(--circle-offset);
+  width: var(--circle-diameter);
+  height: var(--circle-diameter);
+  border-radius: 50%;
+  background-color: rgb(255 255 255 / 10%);
+  box-shadow:
+    inset 0 0 0 3.375em rgb(255 255 255 / 10%),
+    inset 0 0 0 3.375em rgb(255 255 255 / 10%),
+    0 0 0 0.625em rgb(255 255 255 / 10%),
+    0 0 0 1.25em rgb(255 255 255 / 10%);
+  pointer-events: none;
+  transition: .3s cubic-bezier(0, -0.02, 0.35, 1.17) !important;
+}
+
+.sun {
+  pointer-events: auto;
+  position: relative;
+  z-index: 2;
+  width: 2.125em;
+  height: 2.125em;
+  margin: auto;
+  border-radius: 50%;
+  background-color: #ecca2f;
+  box-shadow: inset 0.062em 0.062em 0.062em rgb(254 255 239 / 61%), inset 0 -0.062em 0.062em #a1872a;
+  filter: drop-shadow(0.062em 0.125em 0.125em rgb(0 0 0 / 25%)) drop-shadow(0 0.062em 0.125em rgb(0 0 0 / 25%));
+  overflow: hidden;
+}
+
+.moon {
+  display: block;
+  position: relative;
+  transform: translateX(100%);
+  width: 100%;
+  height: 100%;
+  background-color: #c4c9d1;
+  border-radius: inherit;
+  box-shadow: inset 0.062em 0.062em 0.062em rgb(254 255 239 / 61%), inset 0 -0.062em 0.062em #969696;
+}
+
+.spot {
+  position: absolute;
+  top: 0.75em;
+  left: 0.312em;
+  width: 0.75em;
+  height: 0.75em;
+  border-radius: 50%;
+  background-color: #959db1;
+  box-shadow: inset 0 0.0312em 0.062em rgb(0 0 0 / 25%);
+}
+
+.spot:nth-of-type(2) {
+  width: 0.375em;
+  height: 0.375em;
+  top: 0.937em;
+  left: 1.375em;
+}
+
+.spot:nth-last-of-type(3) {
+  width: 0.25em;
+  height: 0.25em;
+  top: 0.312em;
+  left: 0.812em;
+}
+
+.clouds {
+  width: 1.25em;
+  height: 1.25em;
+  background-color: var(--cloud);
+  border-radius: 50%;
+  position: absolute;
+  bottom: -0.625em;
+  left: 0.312em;
+  box-shadow:
+    0.937em 0.312em var(--cloud), -0.312em -0.312em var(--back-cloud),
+    1.437em 0.375em var(--cloud), 0.5em -0.125em var(--back-cloud),
+    2.187em 0 var(--cloud), 1.25em -0.062em var(--back-cloud),
+    2.937em 0.312em var(--cloud), 2em -0.312em var(--back-cloud),
+    3.625em -0.062em var(--cloud), 2.625em 0 var(--back-cloud),
+    4.5em -0.312em var(--cloud), 3.375em -0.437em var(--back-cloud),
+    4.625em -1.75em 0 0.437em var(--cloud), 4em -0.625em var(--back-cloud),
+    4.125em -2.125em 0 0.437em var(--back-cloud);
+}
+
+.stars {
+  position: absolute;
+  color: #fff;
+  top: -100%;
+  left: 0.312em;
+  width: 2.75em;
+}
+
+.switch input:checked + .sky {
+  background-color: #1d1f2c;
+}
+
+.circle:hover {
+  left: calc(var(--circle-offset) + 0.187em);
+}
+
+.switch input:checked + .sky .circle {
+  left: calc(100% - var(--circle-offset) - var(--circle-diameter));
+}
+
+.switch input:checked + .sky .circle:hover {
+  left: calc(100% - var(--circle-offset) - var(--circle-diameter) - 0.187em);
+}
+
+.switch input:checked + .sky .moon {
+  transform: translateX(0);
+}
+
+.switch input:checked + .sky .clouds {
+  bottom: -4.062em;
+}
+
+.switch input:checked + .sky .stars {
+  top: 50%;
+  transform: translateY(-50%);
+}
