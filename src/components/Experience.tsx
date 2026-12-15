@@ -19,7 +19,7 @@ const CompanyLogo = ({ company, logo }: CompanyLogoProps) => {
   return (
     <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-md border border-border bg-white p-1.5 dark:bg-white">
       {hasFailed ? (
-        <span className="text-sm font-bold text-portfolio-blue" aria-label={`${company} logo unavailable`}>
+        <span className="text-sm font-bold text-portfolio-brand" aria-label={`${company} logo unavailable`}>
           {initials}
         </span>
       ) : (
@@ -49,11 +49,11 @@ const Experience = () => {
               
               <div className="flex-1 border-l-2 border-border pl-6 pb-6 relative">
                 {/* Timeline dot */}
-                <div className="absolute w-3 h-3 bg-portfolio-blue rounded-full -left-[7px] top-1"></div>
+                <div className="absolute w-3 h-3 bg-portfolio-brand rounded-full -left-[7px] top-1"></div>
                 
                 <h3 className="text-xl font-bold">{job.title}</h3>
                 <div className="flex flex-col sm:flex-row sm:justify-between mb-2">
-                  <h4 className="text-portfolio-blue font-semibold">{job.company}</h4>
+                  <h4 className="text-portfolio-brand font-semibold">{job.company}</h4>
                   <span className="text-muted-foreground">{job.period}</span>
                 </div>
                 <p className="text-muted-foreground mb-4">{job.location}</p>
@@ -63,7 +63,7 @@ const Experience = () => {
                   {job.technologies.map((tech, techIndex) => (
                     <span 
                       key={techIndex} 
-                      className="px-3 py-1 bg-portfolio-blue/10 text-portfolio-blue text-sm rounded-full"
+                      className="px-3 py-1 bg-portfolio-brand/10 text-portfolio-brand text-sm rounded-full"
                     >
                       {tech}
                     </span>

@@ -17,7 +17,7 @@ const Projects = () => {
           {visibleProjects.map((project, index) => (
             <div 
               key={index} 
-              className="bg-card text-card-foreground rounded-lg overflow-hidden border border-border shadow-sm hover:border-portfolio-blue/60 hover:shadow-lg transition duration-300"
+              className="bg-card text-card-foreground rounded-lg overflow-hidden border border-border shadow-sm hover:border-portfolio-brand/60 hover:shadow-lg transition duration-300"
             >
               <div className="relative h-84 overflow-hidden">
                 <img 

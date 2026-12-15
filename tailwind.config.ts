@@ -26,17 +26,17 @@ export default {
         sans: ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", "monospace"],
       },
       colors: {
-        border: 'hsl(var(--border))',
-        input: 'hsl(var(--input))',
-        ring: 'hsl(var(--ring))',
-        background: 'hsl(var(--background))',
-        foreground: 'hsl(var(--foreground))',
+        border: 'hsl(var(--border) / <alpha-value>)',
+        input: 'hsl(var(--input) / <alpha-value>)',
+        ring: 'hsl(var(--ring) / <alpha-value>)',
+        background: 'hsl(var(--background) / <alpha-value>)',
+        foreground: 'hsl(var(--foreground) / <alpha-value>)',
         primary: {
-          DEFAULT: 'hsl(var(--primary))',
+          DEFAULT: 'hsl(var(--primary) / <alpha-value>)',
           foreground: 'hsl(var(--primary-foreground))'
         },
         secondary: {
-          DEFAULT: 'hsl(var(--secondary))',
+          DEFAULT: 'hsl(var(--secondary) / <alpha-value>)',
           foreground: 'hsl(var(--secondary-foreground))'
         },
         destructive: {
@@ -44,8 +44,8 @@ export default {
           foreground: 'hsl(var(--destructive-foreground))'
         },
         muted: {
-          DEFAULT: 'hsl(var(--muted))',
-          foreground: 'hsl(var(--muted-foreground))'
+          DEFAULT: 'hsl(var(--muted) / <alpha-value>)',
+          foreground: 'hsl(var(--muted-foreground) / <alpha-value>)'
         },
         accent: {
           DEFAULT: 'hsl(var(--accent))',
@@ -56,7 +56,7 @@ export default {
           foreground: 'hsl(var(--popover-foreground))'
         },
         card: {
-          DEFAULT: 'hsl(var(--card))',
+          DEFAULT: 'hsl(var(--card) / <alpha-value>)',
           foreground: 'hsl(var(--card-foreground))'
         },
         sidebar: {
@@ -70,12 +70,10 @@ export default {
           ring: 'hsl(var(--sidebar-ring))'
         },
         portfolio: {
-          'blue': '#0ea5e9',
-          'dark-blue': '#0369a1',
-          'light-blue': '#bae6fd',
-          'teal': '#14b8a6',
-          'dark': '#1e293b',
-          'light': '#f8fafc',
+          brand: 'hsl(var(--portfolio-brand) / <alpha-value>)',
+          action: 'hsl(var(--portfolio-action) / <alpha-value>)',
+          highlight: 'hsl(var(--portfolio-highlight) / <alpha-value>)',
+          deep: 'hsl(var(--portfolio-deep) / <alpha-value>)',
         }
       },
       borderRadius: {

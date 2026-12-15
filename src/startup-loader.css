@@ -25,13 +25,8 @@
   inset: 0;
   display: grid;
   place-items: center;
-  background: hsl(210 40% 98%);
-  color: #000;
-}
-
-#startup-loader[data-theme="dark"] {
-  background: hsl(222 47% 8%);
-  color: #f1f5f9;
+  background: hsl(var(--background));
+  color: hsl(var(--loader-foreground));
 }
 
 #startup-loader .startup-loader__animation {
@@ -88,7 +83,7 @@
   left: 0;
   width: 10px;
   height: 10px;
-  background: #2c8fff;
+  background: hsl(var(--loader-accent));
   border-radius: 50%;
   animation: startup-loader-bounce 4s infinite;
 }

@@ -31,12 +31,12 @@ const Skills = () => {
               key={group.title}
               className={`grid gap-4 rounded-lg border p-4 md:grid-cols-[11rem_1fr] md:items-start ${
                 group.title === "Main Stack"
-                  ? "border-portfolio-blue/60 bg-primary/10 shadow-[0_0_30px_rgba(14,165,233,0.12)]"
+                  ? "border-portfolio-brand/60 bg-primary/10 shadow-[0_0_30px_hsl(var(--portfolio-brand)/0.12)]"
                   : "border-border bg-card/80"
               }`}
             >
               <div>
-                <h3 className="text-sm font-semibold uppercase tracking-wide text-portfolio-blue">
+                <h3 className="text-sm font-semibold uppercase tracking-wide text-portfolio-brand">
                   {group.title}
                 </h3>
               </div>

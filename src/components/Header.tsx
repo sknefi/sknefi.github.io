@@ -40,7 +40,7 @@ const Header = () => {
       }`}
     >
       <div className="container mx-auto px-6 flex justify-between items-center">
-        <a href="#home" className="text-xl font-bold text-portfolio-blue">
+        <a href="#home" className="text-xl font-bold text-portfolio-brand">
           <span className="text-foreground"> &lt;/</span>
           Filip<span className="text-foreground">Karika</span>
           <span className="text-foreground">&gt;</span>
@@ -79,7 +79,7 @@ const Header = () => {
               <a
                 key={link.name}
                 href={link.href}
-                className="px-6 py-3 hover:bg-muted hover:text-portfolio-blue transition-colors"
+                className="px-6 py-3 hover:bg-muted hover:text-portfolio-brand transition-colors"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 {link.name}

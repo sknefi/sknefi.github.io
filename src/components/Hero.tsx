@@ -6,7 +6,7 @@ const Hero = () => {
   return (
     <section
       id="home"
-      className="min-h-screen flex flex-col items-center justify-center pt-16 bg-gradient-to-br from-background via-background to-portfolio-light-blue/30 dark:to-slate-900"
+      className="min-h-screen flex flex-col items-center justify-center pt-16 bg-gradient-to-br from-background via-background to-portfolio-highlight/30 dark:to-slate-900"
     >
       <div className="container mx-auto px-6 text-center">
         <div className="inline-block animate-wave origin-bottom-right mb-4">
@@ -15,10 +15,10 @@ const Hero = () => {
 
         <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 animate-fade-in">
           Hi, I'm{" "}
-          <span className="text-portfolio-blue">{personalInfo.name}</span>
+          <span className="text-portfolio-brand">{personalInfo.name}</span>
         </h1>
 
-        <div className="w-16 h-1 bg-portfolio-blue mx-auto mb-6"></div>
+        <div className="w-16 h-1 bg-portfolio-brand mx-auto mb-6"></div>
 
         <h2 className="text-xl md:text-2xl text-muted-foreground mb-8 animate-slide-up">
           <span className="typed-text">{personalInfo.title}</span>
@@ -42,7 +42,7 @@ const Hero = () => {
             href={personalInfo.socialLinks.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-muted-foreground hover:text-portfolio-blue transition-colors"
+            className="text-muted-foreground hover:text-portfolio-brand transition-colors"
             aria-label="GitHub"
           >
             <Github size={24} />
@@ -51,7 +51,7 @@ const Hero = () => {
             href={personalInfo.socialLinks.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-muted-foreground hover:text-portfolio-blue transition-colors"
+            className="text-muted-foreground hover:text-portfolio-brand transition-colors"
             aria-label="LinkedIn"
           >
             <Linkedin size={24} />
@@ -61,7 +61,7 @@ const Hero = () => {
               href={personalInfo.socialLinks.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-portfolio-blue transition-colors"
+              className="text-muted-foreground hover:text-portfolio-brand transition-colors"
               aria-label="Instagram"
             >
               <Instagram size={24} />
@@ -71,7 +71,7 @@ const Hero = () => {
         <div className="animate-bounce">
           <a
             href="#about"
-            className="inline-block text-portfolio-blue"
+            className="inline-block text-portfolio-brand"
             aria-label="Scroll down"
           >
             <ArrowDown size={24} />

@@ -21,9 +21,9 @@
  * SOFTWARE.
  */
 .button {
-  --surface-start: theme('colors.portfolio.dark-blue');
-  --surface-end: theme('colors.portfolio.dark');
-  --highlight: theme('colors.portfolio.light-blue');
+  --surface-start: hsl(var(--portfolio-action));
+  --surface-end: hsl(var(--portfolio-deep));
+  --highlight: hsl(var(--portfolio-highlight));
   --radius: 14px;
   position: relative;
   isolation: isolate;

@@ -43,7 +43,7 @@ const Certificates = () => {
           <input
             type="text"
             placeholder="Search certificates..."
-            className="pl-10 w-full md:w-64 p-2 border border-input bg-background text-foreground placeholder:text-muted-foreground rounded-lg focus:outline-none focus:ring-2 focus:ring-portfolio-blue"
+            className="pl-10 w-full md:w-64 p-2 border border-input bg-background text-foreground placeholder:text-muted-foreground rounded-lg focus:outline-none focus:ring-2 focus:ring-portfolio-brand"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
@@ -62,7 +62,7 @@ const Certificates = () => {
                   <Dialog key={index}>
                     <DialogTrigger asChild>
                       <div 
-                        className="bg-card text-card-foreground rounded-lg border border-border shadow-sm overflow-hidden hover:border-portfolio-blue/60 hover:shadow-lg transition duration-300 cursor-pointer"
+                        className="bg-card text-card-foreground rounded-lg border border-border shadow-sm overflow-hidden hover:border-portfolio-brand/60 hover:shadow-lg transition duration-300 cursor-pointer"
                       >
                         <div className="h-40 bg-muted overflow-hidden">
                           <img

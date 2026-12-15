@@ -90,7 +90,7 @@ const Contact = () => {
             <div className="space-y-6">
               <div className="flex items-start">
                 <div className="flex-none mr-4">
-                  <div className="w-12 h-12 bg-portfolio-blue/10 rounded-full flex items-center justify-center text-portfolio-blue">
+                  <div className="w-12 h-12 bg-portfolio-brand/10 rounded-full flex items-center justify-center text-portfolio-brand">
                     <Mail size={20} />
                   </div>
                 </div>
@@ -98,7 +98,7 @@ const Contact = () => {
                   <h3 className="text-lg font-semibold">Email</h3>
                   <a
                     href={`mailto:${personalInfo.email}`}
-                    className="text-muted-foreground hover:text-portfolio-blue transition-colors"
+                    className="text-muted-foreground hover:text-portfolio-brand transition-colors"
                   >
                     {personalInfo.email}
                   </a>
@@ -107,7 +107,7 @@ const Contact = () => {
 
               <div className="flex items-start">
                 <div className="flex-none mr-4">
-                  <div className="w-12 h-12 bg-portfolio-blue/10 rounded-full flex items-center justify-center text-portfolio-blue">
+                  <div className="w-12 h-12 bg-portfolio-brand/10 rounded-full flex items-center justify-center text-portfolio-brand">
                     <Phone size={20} />
                   </div>
                 </div>
@@ -115,7 +115,7 @@ const Contact = () => {
                   <h3 className="text-lg font-semibold">Phone</h3>
                   <a
                     href={`tel:${personalInfo.phone}`}
-                    className="text-muted-foreground hover:text-portfolio-blue transition-colors"
+                    className="text-muted-foreground hover:text-portfolio-brand transition-colors"
                   >
                     {personalInfo.phone}
                   </a>
@@ -124,7 +124,7 @@ const Contact = () => {
 
               <div className="flex items-start">
                 <div className="flex-none mr-4">
-                  <div className="w-12 h-12 bg-portfolio-blue/10 rounded-full flex items-center justify-center text-portfolio-blue">
+                  <div className="w-12 h-12 bg-portfolio-brand/10 rounded-full flex items-center justify-center text-portfolio-brand">
                     <MapPin size={20} />
                   </div>
                 </div>
@@ -149,7 +149,7 @@ const Contact = () => {
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  className="w-full rounded-md border border-input bg-background px-4 py-2 text-foreground focus:outline-none focus:ring-2 focus:ring-portfolio-blue focus:border-transparent"
+                  className="w-full rounded-md border border-input bg-background px-4 py-2 text-foreground focus:outline-none focus:ring-2 focus:ring-portfolio-brand focus:border-transparent"
                 />
               </div>
 
@@ -164,7 +164,7 @@ const Contact = () => {
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  className="w-full rounded-md border border-input bg-background px-4 py-2 text-foreground focus:outline-none focus:ring-2 focus:ring-portfolio-blue focus:border-transparent"
+                  className="w-full rounded-md border border-input bg-background px-4 py-2 text-foreground focus:outline-none focus:ring-2 focus:ring-portfolio-brand focus:border-transparent"
                 />
               </div>
 
@@ -179,7 +179,7 @@ const Contact = () => {
                   value={formData.subject}
                   onChange={handleChange}
                   required
-                  className="w-full rounded-md border border-input bg-background px-4 py-2 text-foreground focus:outline-none focus:ring-2 focus:ring-portfolio-blue focus:border-transparent"
+                  className="w-full rounded-md border border-input bg-background px-4 py-2 text-foreground focus:outline-none focus:ring-2 focus:ring-portfolio-brand focus:border-transparent"
                 />
               </div>
 
@@ -194,7 +194,7 @@ const Contact = () => {
                   onChange={handleChange}
                   required
                   rows={5}
-                  className="w-full rounded-md border border-input bg-background px-4 py-2 text-foreground focus:outline-none focus:ring-2 focus:ring-portfolio-blue focus:border-transparent"
+                  className="w-full rounded-md border border-input bg-background px-4 py-2 text-foreground focus:outline-none focus:ring-2 focus:ring-portfolio-brand focus:border-transparent"
                 ></textarea>
               </div>
 
