@@ -16,10 +16,40 @@
     
     <link rel="icon" href="/favicon.ico?" />
     <link rel="apple-touch-icon" href="/favicon.ico?" />
+
+    <link rel="stylesheet" href="/src/startup-loader.css" />
+    <noscript><style>#startup-loader { display: none; }</style></noscript>
   </head>
 
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div id="startup-loader" role="status" aria-label="Loading portfolio">
+        <div class="startup-loader__animation" aria-hidden="true">
+          <div class="startup-loader__bar"></div>
+          <div class="startup-loader__bar"></div>
+          <div class="startup-loader__bar"></div>
+          <div class="startup-loader__bar"></div>
+          <div class="startup-loader__bar"></div>
+          <div class="startup-loader__ball"></div>
+        </div>
+      </div>
+    </div>
+    <noscript><p>Enable JavaScript to view the portfolio.</p></noscript>
+    <script>
+      (() => {
+        // Match the theme that next-themes will apply after React mounts.
+        let theme;
+        try {
+          theme = localStorage.getItem("theme");
+        } catch {
+          // Use the system theme when storage is unavailable.
+        }
+        if (theme !== "light" && theme !== "dark") {
+          theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.getElementById("startup-loader").dataset.theme = theme;
+      })();
+    </script>
     <!-- IMPORTANT: DO NOT REMOVE THIS SCRIPT TAG OR THIS VERY COMMENT! -->
     <script src="https://cdn.gpteng.co/gptengineer.js" type="module"></script>
 	   

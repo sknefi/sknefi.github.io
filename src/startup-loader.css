@@ -1,0 +1,127 @@
+/*!
+ * From Uiverse.io by Nawsome - https://uiverse.io/Nawsome/spicy-wolverine-85
+ * MIT License, Copyright (c) Nawsome
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+#startup-loader {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: hsl(210 40% 98%);
+  color: #000;
+}
+
+#startup-loader[data-theme="dark"] {
+  background: hsl(222 47% 8%);
+  color: #f1f5f9;
+}
+
+#startup-loader .startup-loader__animation {
+  position: relative;
+  width: 75px;
+  height: 100px;
+}
+
+#startup-loader .startup-loader__bar {
+  position: absolute;
+  bottom: 0;
+  width: 10px;
+  height: 50%;
+  background: currentColor;
+  transform: scale(1, var(--start-height));
+  transform-origin: center bottom;
+  box-shadow: 1px 1px 0 rgb(0 0 0 / 20%);
+  animation: startup-loader-step 4s infinite;
+}
+
+#startup-loader .startup-loader__bar:nth-child(1) {
+  left: 0;
+  --start-height: 0.2;
+  --end-height: 1;
+}
+
+#startup-loader .startup-loader__bar:nth-child(2) {
+  left: 15px;
+  --start-height: 0.4;
+  --end-height: 0.8;
+}
+
+#startup-loader .startup-loader__bar:nth-child(3) {
+  left: 30px;
+  --start-height: 0.6;
+  --end-height: 0.6;
+}
+
+#startup-loader .startup-loader__bar:nth-child(4) {
+  left: 45px;
+  --start-height: 0.8;
+  --end-height: 0.4;
+}
+
+#startup-loader .startup-loader__bar:nth-child(5) {
+  left: 60px;
+  --start-height: 1;
+  --end-height: 0.2;
+}
+
+#startup-loader .startup-loader__ball {
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  background: #2c8fff;
+  border-radius: 50%;
+  animation: startup-loader-bounce 4s infinite;
+}
+
+@keyframes startup-loader-step {
+  0%, 40%, 100% { transform: scale(1, var(--start-height)); }
+  50%, 90% { transform: scale(1, var(--end-height)); }
+}
+
+@keyframes startup-loader-bounce {
+  0%, 100% { transform: translate(0, 0); }
+  5% { transform: translate(8px, -14px); }
+  10% { transform: translate(15px, -10px); }
+  17% { transform: translate(23px, -24px); }
+  20% { transform: translate(30px, -20px); }
+  27% { transform: translate(38px, -34px); }
+  30% { transform: translate(45px, -30px); }
+  37% { transform: translate(53px, -44px); }
+  40% { transform: translate(60px, -40px); }
+  50% { transform: translate(60px, 0); }
+  57% { transform: translate(53px, -14px); }
+  60% { transform: translate(45px, -10px); }
+  67% { transform: translate(37px, -24px); }
+  70% { transform: translate(30px, -20px); }
+  77% { transform: translate(22px, -34px); }
+  80% { transform: translate(15px, -30px); }
+  87% { transform: translate(7px, -44px); }
+  90% { transform: translate(0, -40px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #startup-loader .startup-loader__bar,
+  #startup-loader .startup-loader__ball {
+    animation: none;
+  }
+}
