@@ -1,0 +1,314 @@
+/*!
+ * From Uiverse.io by marcelodolza - https://uiverse.io/marcelodolza/fat-zebra-11
+ * MIT License, Copyright (c) marcelodolza (Marcelo Dolza)
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+.button {
+  --surface-start: theme('colors.portfolio.dark-blue');
+  --surface-end: theme('colors.portfolio.dark');
+  --highlight: theme('colors.portfolio.light-blue');
+  --radius: 14px;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 68px;
+  padding: 12px 8px;
+  border: 0;
+  border-radius: var(--radius);
+  color: #fff;
+  font-family: "Galano Grotesque", Poppins, Montserrat, sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  text-shadow: 0 1px 1px rgb(0 0 0 / 30%);
+  cursor: pointer;
+  box-shadow: 0 0.5px 0.5px 1px rgb(255 255 255 / 20%),
+    0 10px 20px rgb(0 0 0 / 20%), 0 4px 5px rgb(0 0 0 / 5%);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.button:disabled {
+  cursor: default;
+}
+
+.button:not(:disabled):hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 1px 2px rgb(255 255 255 / 30%),
+    0 15px 30px rgb(0 0 0 / 30%), 0 10px 3px -3px rgb(0 0 0 / 4%);
+}
+
+.button:not(:disabled):active {
+  transform: scale(1);
+  box-shadow: 0 0 1px 2px rgb(255 255 255 / 30%), 0 10px 3px -3px rgb(0 0 0 / 20%);
+}
+
+.button:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 6px;
+}
+
+.button::before,
+.button::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.button::after {
+  inset: 0;
+  border: 2.5px solid transparent;
+  border-radius: inherit;
+  background: linear-gradient(var(--surface-start), var(--surface-end)) padding-box,
+    linear-gradient(to bottom, var(--highlight), var(--surface-start)) border-box;
+  z-index: 0;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.button:not(:disabled):hover::after {
+  transform: scale(1.05, 1.1);
+  box-shadow: inset 0 -1px 3px var(--highlight);
+}
+
+.button::before {
+  inset: 7px 6px 6px;
+  border-radius: 30px;
+  background: linear-gradient(to top, var(--surface-start), var(--surface-end));
+  filter: blur(0.5px);
+  z-index: 2;
+}
+
+.outline {
+  position: absolute;
+  inset: -2px -3.5px;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.outline::before {
+  content: "";
+  position: absolute;
+  inset: -100%;
+  background: conic-gradient(from 180deg, transparent 60%, var(--highlight) 80%, transparent 100%);
+  animation: spin 2s linear infinite paused;
+}
+
+.button:not(:disabled):is(:hover, :focus-visible) .outline {
+  opacity: 1;
+}
+
+.button:not(:disabled):is(:hover, :focus-visible) .outline::before {
+  animation-play-state: running;
+}
+
+.state {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  padding-left: 29px;
+}
+
+.icon {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  align-items: center;
+  color: var(--highlight);
+  transform: scale(1.25);
+  transition: transform 0.3s ease;
+}
+
+.icon svg {
+  overflow: visible;
+}
+
+.icon svg g {
+  filter: drop-shadow(0 1px 0.6px rgb(0 0 0 / 50%));
+}
+
+.letters {
+  display: flex;
+}
+
+.letters > span {
+  opacity: 0;
+  animation: slideDown 0.8s ease forwards calc(var(--letter-index) * 0.03s);
+}
+
+.button:not(:disabled):hover .letters > span {
+  opacity: 1;
+  animation: wave 0.5s ease forwards calc(var(--letter-index) * 0.02s);
+}
+
+.ready .icon svg {
+  animation: land 0.6s ease forwards;
+}
+
+.button:not(:disabled):hover .ready .icon {
+  transform: rotate(45deg) scale(1.25);
+}
+
+.ready .icon::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -5px;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--highlight));
+}
+
+.button:not([data-status="idle"]) .ready {
+  position: absolute;
+}
+
+.button:not([data-status="idle"]) .ready .letters > span {
+  animation: disappear 0.6s ease both calc(var(--letter-index) * 0.03s);
+}
+
+.button:not([data-status="idle"]) .ready .icon svg {
+  animation: takeOff 0.8s linear forwards;
+}
+
+.button:not([data-status="idle"]) .ready .icon::before {
+  animation: contrail 0.8s linear forwards;
+}
+
+.sending {
+  position: relative;
+  z-index: 3;
+  animation: fadeIn 0.25s ease both 0.65s;
+}
+
+.sent .letters > span {
+  animation-delay: calc(var(--letter-index) * 0.2s);
+}
+
+.sent .icon svg {
+  animation: appear 1.2s ease both 0.8s;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes wave {
+  30% { transform: translateY(4px); }
+  50% { transform: translateY(-3px); color: var(--highlight); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  0% {
+    opacity: 0;
+    transform: translate(5px, -20px) rotate(-90deg);
+    color: var(--highlight);
+    filter: blur(5px);
+  }
+  30% { opacity: 1; transform: translateY(4px); filter: blur(0); }
+  50% { opacity: 1; transform: translateY(-3px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes disappear {
+  from { opacity: 1; }
+  to {
+    opacity: 0;
+    transform: translate(5px, 20px);
+    color: var(--highlight);
+    filter: blur(5px);
+  }
+}
+
+@keyframes takeOff {
+  0% { opacity: 1; }
+  60% { opacity: 1; transform: translateX(70px) rotate(45deg) scale(2); }
+  100% { opacity: 0; transform: translateX(160px) rotate(45deg) scale(0); }
+}
+
+@keyframes land {
+  from {
+    opacity: 0;
+    transform: translate(-60px, 30px) rotate(-50deg) scale(2);
+    filter: blur(3px);
+  }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+
+@keyframes contrail {
+  0% { width: 0; opacity: 1; }
+  8% { width: 15px; }
+  60% { width: 80px; opacity: 0.7; }
+  100% { width: 160px; opacity: 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes appear {
+  0% {
+    opacity: 0;
+    transform: scale(4) rotate(-40deg);
+    color: var(--highlight);
+    filter: blur(4px);
+  }
+  30% { opacity: 1; transform: scale(0.6); filter: blur(1px); }
+  50% { opacity: 1; transform: scale(1.2); filter: blur(0); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .button::after,
+  .outline,
+  .icon {
+    transition: none;
+  }
+
+  .button:not(:disabled):hover,
+  .button:not(:disabled):hover::after {
+    transform: none;
+  }
+
+  .outline {
+    display: none;
+  }
+
+  .button .letters > span,
+  .button:not(:disabled):hover .letters > span,
+  .ready .icon svg,
+  .sending,
+  .sent .icon svg {
+    opacity: 1;
+    animation: none;
+  }
+
+  .button:not([data-status="idle"]) .ready {
+    display: none;
+  }
+}

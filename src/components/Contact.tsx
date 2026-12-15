@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { personalInfo, emailInfo } from "@/lib/data";
-import { Mail, MapPin, Phone, Send } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
-import AnimatedButton from "@/components/AnimatedButton";
+import SendMessageButton, { type SendMessageStatus } from "@/components/SendMessageButton";
 import emailjs from "@emailjs/browser";
 const Contact = () => {
   const { toast } = useToast();
@@ -12,12 +12,15 @@ const Contact = () => {
     subject: "",
     message: "",
   });
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submissionStatus, setSubmissionStatus] = useState<SendMessageStatus>("idle");
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
+    if (submissionStatus === "sent") {
+      setSubmissionStatus("idle");
+    }
     setFormData((prev) => ({
       ...prev,
       [name]: value,
@@ -26,7 +29,8 @@ const Contact = () => {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setIsSubmitting(true);
+    if (submissionStatus !== "idle") return;
+    setSubmissionStatus("sending");
 
     // Send email using EmailJS
     emailjs
@@ -43,6 +47,7 @@ const Contact = () => {
         emailInfo.publicKey // replace with your EmailJS public key
       )
       .then(() => {
+        setSubmissionStatus("sent");
         toast({
           title: "Message sent!",
           description: "Thank you for your message. I'll get back to you soon.",
@@ -56,6 +61,7 @@ const Contact = () => {
         });
       })
       .catch((error) => {
+        setSubmissionStatus("idle");
         console.error("Email sending failed:", error);
         toast({
           title: "Message failed to send",
@@ -63,9 +69,6 @@ const Contact = () => {
             "Sorry, there was an error sending your message. Please try again later.",
           variant: "destructive",
         });
-      })
-      .finally(() => {
-        setIsSubmitting(false);
       });
   };
 
@@ -195,21 +198,7 @@ const Contact = () => {
                 ></textarea>
               </div>
 
-              <AnimatedButton
-                type="submit"
-                disabled={isSubmitting}
-                size="sm"
-                className="w-full"
-              >
-                {isSubmitting ? (
-                  <span>Sending...</span>
-                ) : (
-                  <>
-                    <span>Send Message</span>
-                    <Send size={16} />
-                  </>
-                )}
-              </AnimatedButton>
+              <SendMessageButton status={submissionStatus} />
             </form>
           </div>
         </div>
