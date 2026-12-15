@@ -1,4 +1,5 @@
-import { ArrowDown, Github, Instagram, Linkedin, Twitter } from "lucide-react";
+import { ArrowDown, Github, Instagram, Linkedin } from "lucide-react";
+import AnimatedButton from "@/components/AnimatedButton";
 import { personalInfo } from "@/lib/data";
 
 const Hero = () => {
@@ -27,54 +28,43 @@ const Hero = () => {
           {personalInfo.bio}
         </p>
 
-        <div className="flex flex-col md:flex-row justify-center gap-4 mb-16 animate-slide-up">
-          <a href="#contact" className="btn-primary">
-            Contact Me
-          </a>
-          <a href="#projects" className="btn-outline">
-            View My Work
-          </a>
+        <div className="flex flex-col md:flex-row md:items-center justify-center gap-4 mb-16 animate-slide-up">
+          <AnimatedButton asChild>
+            <a href="#contact">Contact Me</a>
+          </AnimatedButton>
+          <AnimatedButton asChild>
+            <a href="#projects">View My Work</a>
+          </AnimatedButton>
         </div>
 
         <div className="flex justify-center space-x-6 mb-20 animate-slide-up">
-          <a
-            href={personalInfo.socialLinks.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-muted-foreground hover:text-portfolio-blue transition-colors"
-            aria-label="GitHub"
-          >
-            <Github size={24} />
-          </a>
-          <a
-            href={personalInfo.socialLinks.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-muted-foreground hover:text-portfolio-blue transition-colors"
-            aria-label="LinkedIn"
-          >
-            <Linkedin size={24} />
-          </a>
-          <div>
+          <AnimatedButton asChild size="icon">
+            <a href={personalInfo.socialLinks.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <Github size={20} />
+            </a>
+          </AnimatedButton>
+          <AnimatedButton asChild size="icon">
+            <a href={personalInfo.socialLinks.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <Linkedin size={20} />
+            </a>
+          </AnimatedButton>
+          <AnimatedButton asChild size="icon">
             <a
               href={personalInfo.socialLinks.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-portfolio-blue transition-colors"
               aria-label="Instagram"
             >
-              <Instagram size={24} />
+              <Instagram size={20} />
             </a>
-          </div>
+          </AnimatedButton>
         </div>
         <div className="animate-bounce">
-          <a
-            href="#about"
-            className="inline-block text-portfolio-blue"
-            aria-label="Scroll down"
-          >
-            <ArrowDown size={24} />
-          </a>
+          <AnimatedButton asChild size="icon">
+            <a href="#about" aria-label="Scroll down">
+              <ArrowDown size={20} />
+            </a>
+          </AnimatedButton>
         </div>
       </div>
     </section>

@@ -1,5 +1,6 @@
 import { personalInfo } from "@/lib/data";
-import { ArrowUp, Github, Instagram, Linkedin, Twitter } from "lucide-react";
+import { ArrowUp, Github, Instagram, Linkedin } from "lucide-react";
+import AnimatedButton from "@/components/AnimatedButton";
 
 const Footer = () => {
   const createdInYear = 2025;
@@ -8,13 +9,11 @@ const Footer = () => {
     <footer className="bg-gray-900 text-white py-12">
       <div className="container mx-auto px-6">
         <div className="flex justify-center mb-8">
-          <a
-            href="#home"
-            className="w-12 h-12 bg-portfolio-blue rounded-full flex items-center justify-center hover:bg-portfolio-dark-blue transition-colors"
-            aria-label="Back to top"
-          >
-            <ArrowUp size={20} />
-          </a>
+          <AnimatedButton asChild size="icon" className="size-12 focus-visible:outline-white">
+            <a href="#home" aria-label="Back to top">
+              <ArrowUp size={20} />
+            </a>
+          </AnimatedButton>
         </div>
 
         <div className="text-center mb-8">
@@ -23,33 +22,21 @@ const Footer = () => {
         </div>
 
         <div className="flex justify-center space-x-6 mb-8">
-          <a
-            href={personalInfo.socialLinks.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-gray-400 hover:text-white transition-colors"
-            aria-label="GitHub"
-          >
-            <Github size={20} />
-          </a>
-          <a
-            href={personalInfo.socialLinks.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-gray-400 hover:text-white transition-colors"
-            aria-label="LinkedIn"
-          >
-            <Linkedin size={20} />
-          </a>
-          <a
-            href={personalInfo.socialLinks.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-gray-400 hover:text-white transition-colors"
-            aria-label="Instagram"
-          >
-            <Instagram size={20} />
-          </a>
+          <AnimatedButton asChild size="icon" className="focus-visible:outline-white">
+            <a href={personalInfo.socialLinks.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <Github size={20} />
+            </a>
+          </AnimatedButton>
+          <AnimatedButton asChild size="icon" className="focus-visible:outline-white">
+            <a href={personalInfo.socialLinks.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <Linkedin size={20} />
+            </a>
+          </AnimatedButton>
+          <AnimatedButton asChild size="icon" className="focus-visible:outline-white">
+            <a href={personalInfo.socialLinks.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <Instagram size={20} />
+            </a>
+          </AnimatedButton>
         </div>
 
         <div className="border-t border-gray-800 pt-8 text-center text-gray-400">

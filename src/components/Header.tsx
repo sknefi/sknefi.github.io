@@ -1,13 +1,12 @@
 
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
-import { useIsMobile } from "@/hooks/use-mobile";
+import AnimatedButton from "@/components/AnimatedButton";
 import ThemeToggle from "@/components/ThemeToggle";
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const isMobile = useIsMobile();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -63,13 +62,14 @@ const Header = () => {
         {/* Mobile Menu Button */}
         <div className="flex items-center gap-3 lg:hidden">
           <ThemeToggle />
-          <button
-            className="text-foreground hover:text-portfolio-blue transition-colors"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          <AnimatedButton
+            size="icon"
+            onClick={() => setMobileMenuOpen((open) => !open)}
             aria-label="Toggle menu"
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          </AnimatedButton>
         </div>
 
         {/* Mobile Navigation */}

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { certificates } from "@/lib/data";
 import { Search, Download } from "lucide-react";
 import { personalInfo } from "@/lib/data";
+import AnimatedButton from "@/components/AnimatedButton";
 import {
   Dialog,
   DialogContent,
@@ -117,14 +118,15 @@ const Certificates = () => {
                             />
                           )}
                         </div>
-                        <a 
-                          href={certificate.link}
-                          download={`${personalInfo.name} - ${certificate.name} certificate`}
-                          className="flex items-center gap-2 btn-primary mt-4"
-                        >
-                          <Download className="h-4 w-4" />
-                          Download Certificate
-                        </a>
+                        <AnimatedButton asChild size="sm" className="mt-4">
+                          <a
+                            href={certificate.link}
+                            download={`${personalInfo.name} - ${certificate.name} certificate`}
+                          >
+                            <Download className="h-4 w-4" />
+                            Download Certificate
+                          </a>
+                        </AnimatedButton>
                       </div>
                     </DialogContent>
                   </Dialog>
@@ -133,23 +135,17 @@ const Certificates = () => {
 
             {filteredCertificates.length > visibleCount && (
               <div className="flex justify-center mt-8">
-                <button 
-                  onClick={handleShowMore}
-                  className="btn-outline mx-2"
-                >
+                <AnimatedButton size="sm" onClick={handleShowMore}>
                   View more certificates ({filteredCertificates.length - visibleCount})
-                </button>
+                </AnimatedButton>
               </div>
             )}
             
             {visibleCount > 8 && filteredCertificates.length > 8 && (
               <div className="flex justify-center mt-4">
-                <button 
-                  onClick={handleShowLess}
-                  className="btn-outline mx-2"
-                >
+                <AnimatedButton size="sm" onClick={handleShowLess}>
                   Show Less
-                </button>
+                </AnimatedButton>
               </div>
             )}
           </>

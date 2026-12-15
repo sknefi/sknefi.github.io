@@ -1,6 +1,7 @@
 import { experience } from "@/lib/data";
 import { Download } from "lucide-react";
 import { useState } from "react";
+import AnimatedButton from "@/components/AnimatedButton";
 
 type CompanyLogoProps = {
   company: string;
@@ -73,23 +74,19 @@ const Experience = () => {
           ))}
         </div>
         
-        <div className="mt-12 text-center flex flex-row justify-center gap-4">
-          <a 
-            href="/fk_cv.pdf" 
-            download="Filip Karika CV.pdf"
-            className="btn-outline inline-flex items-center"
-          >
-            <span>CV</span>
-            <Download size={16} className="ml-2" />
-          </a>
-          <a 
-            href="/fk_ml.pdf" 
-            download="Filip Karika Motivational Letter.pdf"
-            className="btn-outline inline-flex items-center"
-          >
-            <span>Motivational Letter</span>
-            <Download size={16} className="ml-2" />
-          </a>
+        <div className="mt-12 flex flex-wrap justify-center gap-4">
+          <AnimatedButton asChild size="sm">
+            <a href="/fk_cv.pdf" download="Filip Karika CV.pdf">
+              <span>CV</span>
+              <Download size={16} />
+            </a>
+          </AnimatedButton>
+          <AnimatedButton asChild size="sm">
+            <a href="/fk_ml.pdf" download="Filip Karika Motivational Letter.pdf">
+              <span>Motivational Letter</span>
+              <Download size={16} />
+            </a>
+          </AnimatedButton>
         </div>
       </div>
     </section>

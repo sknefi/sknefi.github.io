@@ -2,6 +2,7 @@ import { useState } from "react";
 import { personalInfo, emailInfo } from "@/lib/data";
 import { Mail, MapPin, Phone, Send } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
+import AnimatedButton from "@/components/AnimatedButton";
 import emailjs from "@emailjs/browser";
 const Contact = () => {
   const { toast } = useToast();
@@ -194,20 +195,21 @@ const Contact = () => {
                 ></textarea>
               </div>
 
-              <button
+              <AnimatedButton
                 type="submit"
                 disabled={isSubmitting}
-                className="btn-primary w-full flex justify-center items-center"
+                size="sm"
+                className="w-full"
               >
                 {isSubmitting ? (
                   <span>Sending...</span>
                 ) : (
                   <>
                     <span>Send Message</span>
-                    <Send size={16} className="ml-2" />
+                    <Send size={16} />
                   </>
                 )}
-              </button>
+              </AnimatedButton>
             </form>
           </div>
         </div>

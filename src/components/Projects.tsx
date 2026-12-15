@@ -1,6 +1,7 @@
 import { projects } from "@/lib/data";
 import { ChevronDown, ChevronUp, ExternalLink, Github } from "lucide-react";
 import { useState } from "react";
+import AnimatedButton from "@/components/AnimatedButton";
 
 const Projects = () => {
   const [showAllProjects, setShowAllProjects] = useState(false);
@@ -41,39 +42,30 @@ const Projects = () => {
                   ))}
                 </div>
                 
-                <div className="flex space-x-4">
+                <div className="flex flex-wrap gap-3">
                   {project.liveLink && (
                     project.liveLink === "-" ? (
-                      <button 
-                        disabled
-                        className="btn-primary inline-flex items-center text-sm opacity-50 cursor-not-allowed"
-                      >
+                      <AnimatedButton disabled size="sm">
                         <span>Live Demo</span>
-                        <ExternalLink size={16} className="ml-2" />
-                      </button>
+                        <ExternalLink size={16} />
+                      </AnimatedButton>
                     ) : (
-                      <a 
-                        href={project.liveLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn-primary inline-flex items-center text-sm"
-                      >
-                        <span>Live Demo</span>
-                        <ExternalLink size={16} className="ml-2" />
-                      </a>
+                      <AnimatedButton asChild size="sm">
+                        <a href={project.liveLink} target="_blank" rel="noopener noreferrer">
+                          <span>Live Demo</span>
+                          <ExternalLink size={16} />
+                        </a>
+                      </AnimatedButton>
                     )
                   )}
                   
                   {project.repoLink && (
-                    <a 
-                      href={project.repoLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-outline inline-flex items-center text-sm"
-                    >
-                      <span>Code</span>
-                      <Github size={16} className="ml-2" />
-                    </a>
+                    <AnimatedButton asChild size="sm">
+                      <a href={project.repoLink} target="_blank" rel="noopener noreferrer">
+                        <span>Code</span>
+                        <Github size={16} />
+                      </a>
+                    </AnimatedButton>
                   )}
                 </div>
               </div>
@@ -83,15 +75,14 @@ const Projects = () => {
 
         {projects.length > initialProjectCount && (
           <div className="mt-10 text-center">
-            <button
-              type="button"
+            <AnimatedButton
+              size="sm"
               onClick={() => setShowAllProjects((current) => !current)}
               aria-expanded={showAllProjects}
-              className="btn-outline inline-flex items-center"
             >
               <span>{showAllProjects ? "Show fewer projects" : `View more projects (${projects.length - initialProjectCount})`}</span>
-              {showAllProjects ? <ChevronUp size={18} className="ml-2" /> : <ChevronDown size={18} className="ml-2" />}
-            </button>
+              {showAllProjects ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
+            </AnimatedButton>
           </div>
         )}
       </div>
