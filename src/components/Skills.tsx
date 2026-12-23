@@ -1,15 +1,7 @@
 import { skills } from "@/lib/data";
 import ProjectSkillsRadar from "@/components/ProjectSkillsRadar";
-import { useTheme } from "next-themes";
 
 const Skills = () => {
-  const { resolvedTheme } = useTheme();
-
-  const getSkillIconUrl = (iconName: string) => {
-    const iconTheme = resolvedTheme === "dark" ? "dark" : "light";
-    return `https://go-skill-icons.vercel.app/api/icons?i=${iconName}&theme=${iconTheme}`;
-  };
-
   const skillGroups = [
     { title: "Main Stack", items: skills.mainStack },
     { title: "Daily Tools", items: skills.daily },
@@ -45,7 +37,7 @@ const Skills = () => {
                 {group.items.map((skill) => (
                   <div key={skill.name} className="skill-chip">
                     <img
-                      src={getSkillIconUrl(skill.icon)}
+                      src={`${import.meta.env.BASE_URL}skill-icons/${skill.icon}.svg`}
                       alt=""
                       aria-hidden="true"
                       className="h-5 w-5 object-contain"
